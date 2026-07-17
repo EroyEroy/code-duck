@@ -2,6 +2,16 @@
 # Dependency install scripts are blocked by default; only these are allowed to run.
 # electron is absent on purpose: v43+ downloads its binary lazily on first require,
 # so it needs no install script.
+#
+# Every package with an install script must appear here, allowed or denied: pnpm 11
+# fails the install outright rather than silently skipping one (ERR_PNPM_IGNORED_BUILDS),
+# so an omission only shows up on a clean checkout, never on a warm node_modules.
 allowBuilds:
   esbuild: true
   electron-winstaller: true
+  # Denied, not allowed. uiohook-napi's install script is node-gyp-build, which
+  # compiles from source when it finds no prebuild — needing a full Visual Studio
+  # toolchain, the same thing npmRebuild: false exists to prevent. It ships
+  # prebuilds for every platform we target and node-gyp-build resolves them at
+  # require() time, so the install script has nothing to do here.
+  uiohook-napi: false
