@@ -1,0 +1,41 @@
+appId: com.eroy.codeduck
+productName: CodeDuck
+copyright: Copyright © 2026 EroyEroy
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - out/**
+  - assets/**
+  - package.json
+
+# uiohook-napi loads a .node prebuild at runtime. Native binaries cannot be
+# loaded from inside an asar archive, so this one has to be unpacked.
+asarUnpack:
+  - node_modules/uiohook-napi/**
+
+# Electron ships ~55 Chromium locale packs, ~47 MB of them. The app's entire UI
+# is a tray menu in English — nothing here is localised, so the other 54 are
+# weight for nothing.
+electronLanguages:
+  - en-US
+
+# Do not let @electron/rebuild recompile native deps from source. uiohook-napi is
+# N-API, whose ABI is stable across Electron versions, and it ships prebuilds for
+# every target we care about — rebuilding it gains nothing and demands a full
+# Visual Studio toolchain on every machine that packages the app.
+npmRebuild: false
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false

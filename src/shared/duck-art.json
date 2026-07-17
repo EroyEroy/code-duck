@@ -1,0 +1,43 @@
+{
+  "$comment": "Single source of truth for duck geometry and palette. Read by TypeScript (src/shared/duck-art.ts) and by scripts/preview.mjs. All coordinates are ART PIXELS; multiply by scale for screen pixels. The sprites in assets/duck/ are hand-authored to exactly these sizes; run `pnpm preview` after changing anything here. Nothing verifies these numbers against the files automatically: a rect that disagrees with its PNG stretches the sprite off the pixel grid.",
+
+  "scale": 2,
+  "artWidth": 72,
+  "artHeight": 72,
+
+  "overlay": { "width": 220, "height": 180 },
+
+  "hit": { "x": 4, "y": 0, "w": 64, "h": 71 },
+
+  "eyes": {
+    "left": { "x": 29, "y": 16 },
+    "right": { "x": 43, "y": 16 },
+    "pupilSize": 4,
+    "maxOffset": 2
+  },
+
+  "parts": {
+    "body": { "x": 4, "y": 0, "w": 64, "h": 64 },
+    "keyboard": { "x": 3, "y": 51, "w": 66, "h": 21 },
+    "wingUp": { "x": 45, "y": 37, "w": 19, "h": 28 },
+    "wingDown": { "x": 40, "y": 50, "w": 21, "h": 14 },
+    "eyelid": { "x": 26, "y": 16, "w": 19, "h": 1 },
+    "fxSpark": { "x": -2, "y": 4, "w": 20, "h": 20 },
+    "fxZzz": { "x": 52, "y": 0, "w": 20, "h": 18 },
+    "fxQuestion": { "x": 52, "y": 1, "w": 20, "h": 18 }
+  },
+
+  "palette": {
+    "outline": "#2A2630",
+    "bodyLight": "#FFD963",
+    "bodyMid": "#FFC72E",
+    "bodyDark": "#E0A016",
+    "beak": "#F79833",
+    "beakDark": "#D9741C",
+    "pupil": "#2A2630",
+    "keyBase": "#3A3A4A",
+    "keyCap": "#5E5E74",
+    "spark": "#FFC94D",
+    "zzz": "#8CA0C8"
+  }
+}

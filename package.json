@@ -1,0 +1,71 @@
+{
+  "name": "codeduck",
+  "version": "1.0.0",
+  "description": "A rubber duck that sits above your taskbar and reacts to how you code",
+  "private": true,
+  "license": "MIT",
+  "author": "EroyEroy <vladislavtersenev7@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EroyEroy/code-duck.git"
+  },
+  "homepage": "https://github.com/EroyEroy/code-duck",
+  "bugs": "https://github.com/EroyEroy/code-duck/issues",
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "electron-vite build",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json",
+    "typecheck": "pnpm typecheck:node && pnpm typecheck:web && pnpm typecheck:e2e",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "pnpm build && playwright test",
+    "preview": "node scripts/preview.mjs",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.1",
+    "@commitlint/config-conventional": "^21.2.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "electron": "^43.1.1",
+    "electron-builder": "^26.15.3",
+    "electron-store": "^11.0.2",
+    "electron-vite": "^5.0.0",
+    "eslint": "^10.7.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.7.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.8",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.9.5",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.64.0",
+    "vite": "^8.1.4",
+    "vitest": "^4.1.10",
+    "zustand": "^5.0.14"
+  },
+  "$comment": "dependencies lists only what is resolved at runtime, because that is exactly what electron-builder packages. electron-vite bundles everything else into out/ (see externalizeDeps: false in electron.vite.config.ts), so react, react-dom, zustand and electron-store are build-time tools and belong above — listing them here shipped a second, unused copy of their source trees in the asar. uiohook-napi cannot be bundled: it loads a .node prebuild via node-gyp-build, which comes along as its dependency.",
+  "dependencies": {
+    "uiohook-napi": "^1.5.5"
+  }
+}

@@ -1,0 +1,8 @@
+# prettier and .editorconfig both mandate LF. Without this, checkouts on Windows
+# would get CRLF and `pnpm format:check` would fail in CI on Linux.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.node binary
+pnpm-lock.yaml -diff

@@ -1,0 +1,158 @@
+.duck {
+  position: relative;
+  /* No -webkit-app-region: drag. Dragging is handled in main off the global
+     pointer hook — a drag region here would make Windows swallow the very mouse
+     events the overlay needs. See src/main/input/pointer.ts. */
+}
+
+.layer {
+  position: absolute;
+  background-repeat: no-repeat;
+  /* The box is exactly the art rect times SCALE, so this is a whole-number
+     upscale and `pixelated` keeps every edge hard. */
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+
+/*
+ * Effects animate with steps() so every intermediate value lands on a whole art
+ * pixel. A smooth translate would resample the sprite and blur it — the one
+ * thing pixel art cannot survive.
+ */
+
+/*
+ * One keystroke = one tap.
+ *
+ * Both layers are mounted with key={wingFlip}, which restarts these animations
+ * from the top on every keystroke. step-end holds each value for the whole
+ * duration and then flips it in a single frame.
+ *
+ * The two are exact opposites on purpose: the raised wing must be *hidden* for
+ * as long as the pressed one shows. They are different shapes at different
+ * rects, so the pressed wing cannot cover the raised one — leaving both visible
+ * is what made the duck look like it had a spare wing that never came back up.
+ */
+@keyframes wing-press {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes wing-lift {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.wing-press {
+  animation: wing-press 90ms step-end forwards;
+}
+
+.wing-lift {
+  animation: wing-lift 90ms step-end forwards;
+}
+
+/*
+ * Blinking. The lid and the pupils run one shared timeline with opposite
+ * opacity, so the lid can only ever be visible while the pupils are not —
+ * no timer, no state, no re-render for something this incidental.
+ *
+ * step-end makes each keyframe hold until the next, so the blink snaps shut and
+ * open instead of fading. The double dip at 92%/96% reads as a natural blink
+ * rather than a metronome.
+ */
+@keyframes blink-lid {
+  0% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+}
+
+@keyframes blink-eye {
+  0% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+}
+
+.blink-lid {
+  animation: blink-lid 5200ms step-end infinite;
+}
+
+.blink-eye {
+  animation: blink-eye 5200ms step-end infinite;
+}
+
+@keyframes fx-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
+.fx-spark {
+  animation: fx-blink 560ms steps(2) infinite alternate;
+}
+
+.fx-question {
+  animation: fx-blink 900ms steps(2) infinite alternate;
+}
+
+/* steps(3) yields 0, -1, -2 art pixels — never the fractional in-between. */
+@keyframes fx-zzz-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--px) * -3));
+  }
+}
+
+.fx-zzz {
+  animation: fx-zzz-float 1800ms steps(3) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-spark,
+  .fx-question,
+  .fx-zzz,
+  .blink-lid,
+  .blink-eye {
+    animation: none;
+  }
+
+  /* With the animation off the lid would sit open-eyed on top of the pupils. */
+  .blink-lid {
+    opacity: 0;
+  }
+}

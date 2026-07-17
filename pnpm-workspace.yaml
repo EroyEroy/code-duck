@@ -1,0 +1,7 @@
+# pnpm 11 reads settings from here rather than the "pnpm" field in package.json.
+# Dependency install scripts are blocked by default; only these are allowed to run.
+# electron is absent on purpose: v43+ downloads its binary lazily on first require,
+# so it needs no install script.
+allowBuilds:
+  esbuild: true
+  electron-winstaller: true

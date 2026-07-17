@@ -1,0 +1,21 @@
+node_modules/
+out/
+dist/
+release/
+.vite/
+coverage/
+test-results/
+playwright-report/
+
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+.DS_Store
+Thumbs.db
+
+.env
+.env.local
+
+# Local agent instructions. Not part of the project.
+CLAUDE.md
