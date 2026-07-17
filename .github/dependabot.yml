@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # One PR per ecosystem rather than per package. This is a small project
+      # with a large devDependencies tree; ungrouped, a weekly run opens a dozen
+      # PRs that all need the same CI time to say the same thing.
+      dev-dependencies:
+        dependency-type: development
+        update-types: ['minor', 'patch']
+    ignore:
+      # Pinned to 5.9 deliberately: typescript-eslint requires <6.1.0, and no
+      # stable release supports the TS 7 native port yet.
+      - dependency-name: typescript
+        versions: ['>=6']
+      # Electron majors bump Chromium and Node under the app at once. Worth
+      # doing, never worth doing unattended — the overlay's always-on-top level
+      # and the Windows-only DIP APIs are exactly what such a bump breaks.
+      - dependency-name: electron
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

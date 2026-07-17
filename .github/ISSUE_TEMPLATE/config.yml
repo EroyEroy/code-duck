@@ -1,0 +1,12 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security or privacy vulnerability
+    url: https://github.com/EroyEroy/code-duck/security/advisories/new
+    about: >-
+      Anything that leaks a keycode, a cursor position, or makes a network call.
+      Report it privately — never in a public issue.
+  - name: SmartScreen or antivirus flagged the installer
+    url: https://github.com/EroyEroy/code-duck#install
+    about: >-
+      Expected. The build is unsigned and the app installs a global keyboard
+      hook. The README explains what the hook does and does not do.

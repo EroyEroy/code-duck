@@ -2,6 +2,12 @@
 
 A rubber duck that sits above your taskbar and reacts to how you code.
 
+[![CI](https://github.com/EroyEroy/code-duck/actions/workflows/ci.yml/badge.svg)](https://github.com/EroyEroy/code-duck/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/EroyEroy/code-duck?logo=github)](https://github.com/EroyEroy/code-duck/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/EroyEroy/code-duck/total?logo=github)](https://github.com/EroyEroy/code-duck/releases)
+[![Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?logo=windows&logoColor=white)](#why-windows-only)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 ![CodeDuck sitting above the Windows taskbar](.github/demo.webp)
 
 A desk companion aimed at programmers: the duck taps a wing per keystroke, sparks

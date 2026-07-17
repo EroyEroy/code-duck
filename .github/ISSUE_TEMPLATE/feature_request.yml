@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest something the duck should do.
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before writing: the scope is deliberately narrow, and some things are
+        already decided.
+
+        - **v1 is just the duck.** A keystroke counter and a stats panel were
+          built and then removed on purpose.
+        - **Items and customisation are v2**; a mini-game is v3. Suggestions are
+          welcome, they just will not land in v1.
+        - **macOS and Linux are real ports, not a build flag** — the taskbar
+          docking and the DIP conversion are Windows-only APIs. See the README.
+        - **Anything needing finer-grained key data is a design discussion**, not
+          a feature request. The duck only ever learns which of five categories
+          a key fell into, and that is the whole privacy story.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the idea?
+      description: What should the duck do, and what makes it worth doing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you have considered instead?

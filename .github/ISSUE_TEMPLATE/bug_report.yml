@@ -1,0 +1,87 @@
+name: Bug report
+description: The duck does something wrong, or nothing at all.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Two things worth checking first, because they are
+        expected rather than bugs:
+
+        - **SmartScreen or your antivirus warned about the installer.** The build
+          is unsigned and the app installs a global keyboard hook — that
+          combination is exactly what those heuristics look for. See the README.
+        - **The duck is asleep.** It dozes off after 90 seconds without a
+          keystroke. Type something to wake it.
+
+        Found a **security** problem — anything that leaks a keycode, a cursor
+        position, or makes a network call? Do not file it here. Use private
+        reporting: https://github.com/EroyEroy/code-duck/security/advisories/new
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What the duck did, and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start CodeDuck
+        2. Type into ...
+        3. The duck ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: CodeDuck version
+      description: From the installer filename, or the tray menu.
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Run `winver` if you are not sure.
+      placeholder: Windows 11 23H2
+    validations:
+      required: true
+
+  - type: input
+    id: scaling
+    attributes:
+      label: Display scaling
+      description: |
+        Settings → System → Display → Scale. Please include this even if it seems
+        irrelevant — the hook reports physical pixels while the window is measured
+        in DIPs, so anything other than 100% is where positioning bugs hide.
+      placeholder: 150%, single 2560x1440 monitor
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How did you install it?
+      options:
+        - The .exe installer from Releases
+        - Built from source
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: |
+        Screenshots help a lot for anything visual. If it is a positioning or
+        multi-monitor problem, a shot of the whole screen is more useful than a
+        crop of the duck.
